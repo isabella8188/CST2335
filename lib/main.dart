@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 void main() {
   runApp(const MyApp());
 }
-//
+
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
 
@@ -13,31 +13,42 @@ class MyApp extends StatelessWidget {
       title: 'Flutter Demo',
       theme: ThemeData(
 
-        colorScheme: .fromSeed(seedColor: Colors.deepPurple),
+        colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
       ),
-      home: const LoginPage(),
+      home: const MyHomePage(title: 'Flutter Demo Home Page'),
     );
   }
 }
 
-class LoginPage extends StatefulWidget {
-  const LoginPage({super.key});
+class MyHomePage extends StatefulWidget {
+  const MyHomePage({super.key, required this.title});
 
 
 
-
+  final String title;
 
   @override
-  State<LoginPage> createState() => _LoginPageState();
+  State<MyHomePage> createState() => _MyHomePageState();
 }
 
-class _LoginPageState extends State<LoginPage> {
-  final TextEditingController _loginController = TextEditingController();
-  final TextEditingController _passwordController = TextEditingController();
-  String imageSource = "images/question mark.png";
+class _MyHomePageState extends State<MyHomePage> {
+  var _counter = 0.0;
+  var myFontSize=30.0;
+
+  void _incrementCounter() {
+    setState(() {
+      _counter += 1.0;
+      myFontSize=_counter;
 
 
-
+    });
+  }
+  void setNewValue(double newValue) {
+    setState(() {
+      myFontSize = newValue;
+      _counter=newValue;
+    });
+  }
 
 
   @override
@@ -48,59 +59,35 @@ class _LoginPageState extends State<LoginPage> {
 
         backgroundColor: Theme.of(context).colorScheme.inversePrimary,
 
-        title: const Text("Login Lab"),
+        title: Text(widget.title),
       ),
-        body: Padding(
-            padding: const EdgeInsets.all(20.0),
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-              TextField(
-              controller: _loginController,
-              decoration: const InputDecoration(
-                labelText: 'Login name',
-                border: OutlineInputBorder(),
-              ),
+      body: Center(
+
+        child: Column(
+
+          mainAxisAlignment: .center,
+          children: [
+            Text('You have pushed the button this many times:',
+              style:TextStyle(fontSize:myFontSize),
             ),
-            const SizedBox(height: 10),
-            TextField(
-                controller: _passwordController,
-                obscureText: true,
-                decoration: const InputDecoration(
-                  labelText: 'Password',
-                  border: OutlineInputBorder(),
-                ),
+            Text(
+              _counter.toStringAsFixed(1),
+              style: TextStyle(fontSize:myFontSize),
             ),
-                const SizedBox(height: 20),
-                ElevatedButton(
-                  onPressed: () {
-                    String password = _passwordController.text;
-                    setState(() {
-                      if (password == "ASDF") {
-                        imageSource = "images/light bulb.png";
-                      } else {
-                        imageSource = "images/stop.png";
-                      }
-                    });
-                  },
-                  child: const Text("Login"),
-                ),
-                const SizedBox(height: 20),
-                Semantics(
-                  label: imageSource.contains("light bulb")
-                      ? "Light bulb"
-                      : imageSource.contains("stop")
-                      ? "Stop sign"
-                      : "Question mark",
-                  child: Image.asset(
-                    imageSource,
-                    width: 300,
-                    height: 300,
-                  ),
-                ),
-              ],
+            Slider(
+              min: 10,
+              max: 60,
+              value: myFontSize,
+              onChanged: setNewValue,
             ),
+          ],
         ),
+      ),
+      floatingActionButton: FloatingActionButton(
+        onPressed: _incrementCounter,
+        tooltip: 'Increment',
+        child: const Icon(Icons.add),
+      ),
     );
   }
 }
