@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 void main() {
   runApp(const MyApp());
 }
-
+//
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
 
@@ -13,81 +13,94 @@ class MyApp extends StatelessWidget {
       title: 'Flutter Demo',
       theme: ThemeData(
 
-        colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
+        colorScheme: .fromSeed(seedColor: Colors.deepPurple),
       ),
-      home: const MyHomePage(title: 'Flutter Demo Home Page'),
+      home: const LoginPage(),
     );
   }
 }
 
-class MyHomePage extends StatefulWidget {
-  const MyHomePage({super.key, required this.title});
+class LoginPage extends StatefulWidget {
+  const LoginPage({super.key});
 
 
 
-  final String title;
+
 
   @override
-  State<MyHomePage> createState() => _MyHomePageState();
+  State<LoginPage> createState() => _LoginPageState();
 }
 
-class _MyHomePageState extends State<MyHomePage> {
-  var _counter = 0.0;
-  var myFontSize=30.0;
-
-  void _incrementCounter() {
-    setState(() {
-      _counter += 1.0;
-      myFontSize=_counter;
+class _LoginPageState extends State<LoginPage> {
+  final TextEditingController _loginController = TextEditingController();
+  final TextEditingController _passwordController = TextEditingController();
+  String imageSource = "assets/images/question_mark.png";
 
 
-    });
-  }
-  void setNewValue(double newValue) {
-    setState(() {
-      myFontSize = newValue;
-      _counter=newValue;
-    });
-  }
+
 
 
   @override
   Widget build(BuildContext context) {
 
     return Scaffold(
-      appBar: AppBar(
+        appBar: AppBar(
 
-        backgroundColor: Theme.of(context).colorScheme.inversePrimary,
+          backgroundColor: Theme.of(context).colorScheme.inversePrimary,
 
-        title: Text(widget.title),
-      ),
-      body: Center(
-
-        child: Column(
-
-          mainAxisAlignment: .center,
-          children: [
-            Text('You have pushed the button this many times:',
-              style:TextStyle(fontSize:myFontSize),
-            ),
-            Text(
-              _counter.toStringAsFixed(1),
-              style: TextStyle(fontSize:myFontSize),
-            ),
-            Slider(
-              min: 10,
-              max: 60,
-              value: myFontSize,
-              onChanged: setNewValue,
-            ),
-          ],
+          title: const Text("Login Lab"),
         ),
-      ),
-      floatingActionButton: FloatingActionButton(
-        onPressed: _incrementCounter,
-        tooltip: 'Increment',
-        child: const Icon(Icons.add),
-      ),
+        body: Padding(
+          padding: const EdgeInsets.all(20.0),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+            TextField(
+            controller: _loginController,
+            decoration: const InputDecoration(
+              labelText: 'Login name',
+              border: OutlineInputBorder(),
+            ),
+          ),
+          const SizedBox(height: 10),
+          TextField(
+            controller: _passwordController,
+            obscureText: true,
+            decoration: const InputDecoration(
+              labelText: 'Password',
+              border: OutlineInputBorder(),
+            ),
+          ),
+          const SizedBox(height: 20),
+          ElevatedButton(
+            onPressed: () {
+              String password = _passwordController.text;
+              setState(() {
+                if (password == "8188") {
+                  imageSource = "assets/images/light_bulb.png";
+                } else {
+                  imageSource = "assets/images/stop.png";
+                }
+              });
+            },
+            child: const Text("Login"),
+          ),
+          const SizedBox(height: 20),
+          Semantics(
+            label: imageSource.contains("light_bulb")
+                ? "Light bulb"
+                : imageSource.contains("stop")
+                ? "Stop sign"
+                : "Question mark",
+            child: Image.asset(
+              imageSource,
+              width: 300,
+              height: 300,
+            ),
+          ),
+            ],
+          ),
+        ),
     );
   }
 }
